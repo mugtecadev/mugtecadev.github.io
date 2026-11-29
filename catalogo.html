@@ -1,199 +1,447 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mugteca |catálogo</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24150f">
+  <title>Catálogo | Mugteca</title>
+  <meta name="description" content="Veja todas as canecas da Mugteca: Capivara, Raposa, Psicopato, Start Game, Caldeirão e mais. Escolha e peça pelo WhatsApp.">
+  <link rel="canonical" href="https://mugtecadev.github.io/catalogo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://mugtecadev.github.io/catalogo.html">
+  <meta property="og:title" content="Catálogo Mugteca">
+  <meta property="og:description" content="Canecas de cerâmica com personalidade. Escolha a sua e peça pelo WhatsApp.">
+  <meta property="og:image" content="https://mugtecadev.github.io/assets/canecas/caneca-raposa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fascinate+Inline&family=Play:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cor-primaria: #4E342E; /* marrom escuro */
-      --cor-secundaria: #A1887F; /* marrom claro */
-      --cor-fundo: #EFEBE9; /* fundo bege */
+      color-scheme: dark;
+      --espresso: #24150f;
+      --torra: #3b261d;
+      --grao: #5a3a2c;
+      --crema: #f3e6d4;
+      --leite: #c9b5a0;
+      --raposa: #ef8a3c;
+      --zap: #25d366;
+      --display: "Fascinate Inline", "Play", system-ui, sans-serif;
+      --texto: "Play", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --largura: 1120px;
     }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--cor-fundo);
-      color: var(--cor-primaria);
-      font-family: Arial, sans-serif;
-      padding: 24px;
       margin: 0;
+      background: var(--espresso);
+      color: var(--crema);
+      font-family: var(--texto);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--raposa);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
+    .container { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
 
-    header h1 {
-      font-size: 2.5rem;
-      font-weight: bold;
+    /* ---------- Topo (igual ao index) ---------- */
+    .topo {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(36, 21, 15, .9);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(243, 230, 212, .08);
+      padding-top: env(safe-area-inset-top, 0px);
     }
+    .topo .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+    .topo-logo img { height: 30px; width: auto; }
+    .topo nav { display: flex; align-items: center; gap: 1.25rem; }
+    .topo nav a.link { text-decoration: none; color: var(--leite); font-size: .95rem; }
+    .topo nav a.link:hover { color: var(--crema); }
 
-    header p {
-      font-size: 1.25rem;
-      color: var(--cor-secundaria);
+    /* ---------- Botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 48px; padding: .75rem 1.4rem; border-radius: 999px;
+      font-family: var(--texto); font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 0; cursor: pointer;
+      transition: transform .15s ease, background-color .15s ease;
     }
+    .btn:active { transform: scale(.97); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-zap { background: var(--zap); color: #06301a; }
+    .btn-zap:hover { background: #3ee07c; }
+    .btn-pequeno { min-height: 40px; padding: .45rem 1rem; font-size: .9rem; }
 
-    .catalogo {
+    /* ---------- Cabeçalho do catálogo ---------- */
+    .abertura { padding-block: 3.5rem 1.5rem; }
+    .abertura h1 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; margin: 0 0 .5rem;
+    }
+    .abertura p { color: var(--leite); max-width: 46ch; margin: 0; }
+
+    /* Filtros */
+    .filtros {
+      position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 10;
+      background: var(--espresso);
+      padding-block: .9rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(243, 230, 212, .06);
+    }
+    .filtros .container { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+    .filtros .container::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      font-family: var(--texto); font-size: .95rem; font-weight: 700;
+      color: var(--leite); background: transparent;
+      border: 1.5px solid var(--grao); border-radius: 999px;
+      padding: .45rem 1.05rem; min-height: 40px; cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .chip:hover { color: var(--crema); border-color: var(--leite); }
+    .chip[aria-pressed="true"] { background: var(--crema); color: var(--espresso); border-color: var(--crema); }
+    .contagem { color: var(--leite); font-size: .9rem; margin: 0 0 1.25rem; }
+
+    /* ---------- Grade de produtos ---------- */
+    .grade {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2.25rem 1.5rem;
+      padding-bottom: 4rem;
+    }
+    .produto { display: flex; flex-direction: column; }
+    .produto[hidden] { display: none; }
+    .info { display: flex; flex-direction: column; flex: 1; }
+    .info .btn { margin-top: auto; }
+    .foto {
+      position: relative; display: block; width: 100%;
+      padding: 0; border: 0; cursor: zoom-in;
+      aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden;
+      background: var(--torra);
+    }
+    .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .foto:hover img { transform: scale(1.04); }
+    .selo {
+      position: absolute; left: .75rem; top: .75rem;
+      background: rgba(36, 21, 15, .78); color: var(--crema);
+      font-size: .8rem; font-weight: 700;
+      padding: .2rem .65rem; border-radius: 999px;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .info { padding-top: .9rem; }
+    .linha { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+    .info h2 { font-size: 1.1rem; line-height: 1.3; margin: 0; font-weight: 700; }
+    .preco { color: var(--raposa); font-weight: 700; font-size: 1.1rem; margin: 0; white-space: nowrap; }
+    .material { color: var(--leite); font-size: .9rem; margin: .15rem 0 .9rem; }
+    .info .btn { width: 100%; }
+
+    /* ---------- Ajuda ---------- */
+    .ajuda {
+      background: var(--torra); border-radius: 24px;
+      padding: 2.5rem 1.5rem; margin-bottom: 4rem;
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      align-items: center; justify-content: space-between;
+    }
+    .ajuda h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.1; margin: 0 0 .3rem; }
+    .ajuda p { color: var(--leite); margin: 0; max-width: 44ch; }
+
+    /* ---------- Foto ampliada ---------- */
+    dialog.zoom {
+      border: 0; padding: 0; background: transparent; color: var(--crema);
+      max-width: min(92vw, 560px); max-height: 92vh;
+    }
+    dialog.zoom::backdrop { background: rgba(20, 11, 8, .88); }
+    dialog.zoom img { max-height: 80vh; width: auto; margin-inline: auto; border-radius: 16px; }
+    dialog.zoom .barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .75rem; }
+    dialog.zoom .fechar {
+      background: var(--crema); color: var(--espresso); border: 0; border-radius: 999px;
+      font: 700 .95rem var(--texto); min-height: 40px; padding: .4rem 1.1rem; cursor: pointer;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.zoom[open] { animation: surgir .25s ease-out; }
+      @keyframes surgir { from { opacity: 0; transform: scale(.96); } }
     }
 
-    .card {
-      background-color: #fff;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      padding: 16px;
+    /* ---------- Rodapé ---------- */
+    footer {
+      border-top: 1px solid rgba(243, 230, 212, .08);
+      padding-block: 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
+      color: var(--leite); font-size: .9rem;
     }
+    footer .container { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+    footer img { height: 26px; width: auto; }
+    footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--crema); }
 
-    .card img {
-      width: 100%;
-      border-radius: 12px;
-      margin-bottom: 12px;
+    @media (max-width: 860px) {
+      .topo nav .esconde-mobile { display: none; }
     }
-
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .card .preco {
-      color: var(--cor-secundaria);
-      margin: 4px 0;
-    }
-
-    .card .dimensoes {
-      font-size: 0.9rem;
-      color: #555;
-    }
-
-     .botao-whatsapp {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      background-color: #25D366;
-      color: white;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 12px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      width: 80%;
-    }
-
-    .botao-whatsapp:hover {
-      background-color: #1ebe5d;
-    }
-
-    .botao-whatsapp img {
-      width: 20px;
-      height: 20px;
+    @media (max-width: 560px) {
+      .abertura { padding-block: 2.25rem 1rem; }
+      .grade { grid-template-columns: 1fr 1fr; gap: 1.75rem .9rem; }
+      .linha { flex-direction: column; gap: 0; }
+      .info h2 { font-size: .98rem; }
+      .preco { font-size: 1rem; }
+      .material { margin-bottom: .6rem; }
+      .info .btn { min-height: 44px; padding: .55rem .6rem; font-size: .88rem; gap: .35rem; }
+      .info .btn svg { width: 18px; height: 18px; }
+      .longo { display: none; }
+      .selo { font-size: .72rem; left: .5rem; top: .5rem; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>Catálogo Mugteca</h1>
-    <p>Escolha a xícara ideal para seu café</p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icone-zap" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.02c0-5.2 4.23-9.44 9.44-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.44 9.43m8.03-17.47A11.28 11.28 0 0 0 12.05.7C5.8.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/>
+    </symbol>
+  </svg>
+
+  <header class="topo">
+    <div class="container">
+      <a class="topo-logo" href="index.html" aria-label="Mugteca, ir para o início">
+        <img src="mugteca-big.svg" alt="Mugteca">
+      </a>
+      <nav aria-label="Principal">
+        <a class="link" href="index.html">Início</a>
+        <a class="btn btn-zap btn-pequeno" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Vim%20pelo%20cat%C3%A1logo%20da%20Mugteca%20e%20quero%20ajuda%20para%20escolher%20uma%20caneca." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#icone-zap"/></svg> WhatsApp
+        </a>
+      </nav>
+    </div>
   </header>
 
-  <main class="catalogo">
-    <div class="card">
-      <img src="assets/canecas/capivara.jpg" alt="Xícara 1">
-      <h2>Xícara Capivara</h2>
-      <p class="preco">R$ 52,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Capivara e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
+  <main>
+    <section class="abertura">
+      <div class="container">
+        <h1>Catálogo</h1>
+        <p>Todas as canecas são de cerâmica. Toque na foto para ver maior e no botão verde para pedir. A mensagem já vai pronta com o nome da caneca.</p>
+      </div>
+    </section>
+
+    <div class="filtros">
+      <div class="container" role="group" aria-label="Filtrar canecas">
+        <button class="chip" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-filtro="bichinhos" aria-pressed="false">Bichinhos</button>
+        <button class="chip" type="button" data-filtro="geek" aria-pressed="false">Geek</button>
+        <button class="chip" type="button" data-filtro="comidinhas" aria-pressed="false">Comidinhas</button>
+      </div>
     </div>
 
-    <div class="card">
-      <img src="assets/canecas/caneca-ore-plus.jpg" alt="Xícara 2">
-      <h2>Xícara Ore+</h2>
-      <p class="preco">R$ 45,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Ore+ e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+    <div class="container">
+      <p class="contagem" aria-live="polite">8 canecas</p>
+      <div class="grade">
 
-    <div class="card">
-      <img src="assets/canecas/caneca-raposa.jpg" alt="Xícara 3">
-      <h2>Xícara Raposa</h2>
-      <p class="preco">R$ 45,90</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Raposa e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+      <article class="produto" data-cat="bichinhos">
+        <button class="foto" type="button" data-zoom="assets/canecas/capivara.jpg" data-nome="Xícara Capivara" aria-label="Ampliar foto da Xícara Capivara">
+          <img src="assets/canecas/capivara.jpg" alt="Caneca em formato de capivara marrom" loading="eager">
+          <span class="selo">Bichinhos</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Capivara</h2>
+            <p class="preco">R$&nbsp;52,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Capivara%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/canecas/donut.jpg" alt="Xícara 4">
-      <h2>Xícara Vintage</h2>
-      <p class="preco">R$ 50,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Vintage e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+      <article class="produto" data-cat="bichinhos">
+        <button class="foto" type="button" data-zoom="assets/canecas/caneca-raposa.jpg" data-nome="Xícara Raposa" aria-label="Ampliar foto da Xícara Raposa">
+          <img src="assets/canecas/caneca-raposa.jpg" alt="Caneca laranja em formato de raposa de olhos fechados" loading="eager">
+          <span class="selo">Bichinhos</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Raposa</h2>
+            <p class="preco">R$&nbsp;45,90</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Raposa%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/canecas/start-game-branca.jpg" alt="Xícara 5">
-      <h2>Xícara Start Game(Branco)</h2>
-      <p class="preco">R$ 50,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Start Game (Branco) e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+      <article class="produto" data-cat="bichinhos">
+        <button class="foto" type="button" data-zoom="assets/canecas/psicopato.jpg" data-nome="Xícara Psicopato" aria-label="Ampliar foto da Xícara Psicopato">
+          <img src="assets/canecas/psicopato.jpg" alt="Caneca branca em formato de pato" loading="lazy">
+          <span class="selo">Bichinhos</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Psicopato</h2>
+            <p class="preco">R$&nbsp;52,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Psicopato%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/canecas/game-start-black.jpg" alt="Xícara 6">
-      <h2>Xícara Start Game(Preto)</h2>
-      <p class="preco">R$ 50,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Start Game (Preto) e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+      <article class="produto" data-cat="geek">
+        <button class="foto" type="button" data-zoom="assets/canecas/start-game-branca.jpg" data-nome="Xícara Start Game (Branco)" aria-label="Ampliar foto da Xícara Start Game (Branco)">
+          <img src="assets/canecas/start-game-branca.jpg" alt="Caneca branca escrita Start Game com alça de controle de videogame" loading="lazy">
+          <span class="selo">Geek</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Start Game (Branco)</h2>
+            <p class="preco">R$&nbsp;50,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Start%20Game%20%28Branco%29%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/canecas/caneca-caldeirao.jpg" alt="Xícara 7">
-      <h2>Xícara Caldeirão</h2>
-      <p class="preco">R$ 45,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Caldeirão e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
-    </div>
+      <article class="produto" data-cat="geek">
+        <button class="foto" type="button" data-zoom="assets/canecas/game-start-black.jpg" data-nome="Xícara Start Game (Preto)" aria-label="Ampliar foto da Xícara Start Game (Preto)">
+          <img src="assets/canecas/game-start-black.jpg" alt="Caneca preta escrita Start Game com alça de controle de videogame" loading="lazy">
+          <span class="selo">Geek</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Start Game (Preto)</h2>
+            <p class="preco">R$&nbsp;50,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Start%20Game%20%28Preto%29%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/canecas/psicopato.jpg" alt="Xícara 8">
-      <h2>Xícara Psicopato</h2>
-      <p class="preco">R$ 52,00</p>
-      <p class="dimensoes">Material: Cerâmica</p>
-      <a class="botao-whatsapp" href="https://wa.me/5584994621056?text=Olá! Me interessei pela Xícara Psicopato e gostaria de fazer um pedido. Poderia me ajudar?" target="_blank">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Comprar Agora
-      </a>
+      <article class="produto" data-cat="geek">
+        <button class="foto" type="button" data-zoom="assets/canecas/caneca-caldeirao.jpg" data-nome="Xícara Caldeirão" aria-label="Ampliar foto da Xícara Caldeirão">
+          <img src="assets/canecas/caneca-caldeirao.jpg" alt="Caneca preta em formato de caldeirão de bruxa" loading="lazy">
+          <span class="selo">Geek</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Caldeirão</h2>
+            <p class="preco">R$&nbsp;45,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Caldeir%C3%A3o%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="comidinhas">
+        <button class="foto" type="button" data-zoom="assets/canecas/caneca-ore-plus.jpg" data-nome="Xícara Ore+" aria-label="Ampliar foto da Xícara Ore+">
+          <img src="assets/canecas/caneca-ore-plus.jpg" alt="Caneca branca com a estampa de um biscoito recheado" loading="lazy">
+          <span class="selo">Comidinhas</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Ore+</h2>
+            <p class="preco">R$&nbsp;45,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Ore%2B%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="comidinhas">
+        <button class="foto" type="button" data-zoom="assets/canecas/donut.jpg" data-nome="Xícara Vintage" aria-label="Ampliar foto da Xícara Vintage">
+          <img src="assets/canecas/donut.jpg" alt="Caneca amarela em formato de donut com granulado colorido" loading="lazy">
+          <span class="selo">Comidinhas</span>
+        </button>
+        <div class="info">
+          <div class="linha">
+            <h2>Xícara Vintage</h2>
+            <p class="preco">R$&nbsp;50,00</p>
+          </div>
+          <p class="material">Cerâmica</p>
+          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Vintage%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
+          </a>
+        </div>
+      </article>
+
+      </div>
+
+      <section class="ajuda">
+        <div>
+          <h2>Em dúvida?</h2>
+          <p>Conta pra gente se é presente ou pra você, e ajudamos a escolher.</p>
+        </div>
+        <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Vim%20pelo%20cat%C3%A1logo%20da%20Mugteca%20e%20quero%20ajuda%20para%20escolher%20uma%20caneca." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#icone-zap"/></svg> Falar no WhatsApp
+        </a>
+      </section>
     </div>
   </main>
-</body>
 
+  <dialog class="zoom" aria-label="Foto ampliada">
+    <img src="" alt="">
+    <div class="barra">
+      <strong class="zoom-nome"></strong>
+      <button class="fechar" type="button">Fechar</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      <img src="mugteca-big.svg" alt="Mugteca">
+      <nav aria-label="Rodapé">
+        <a href="index.html">Início</a>
+        <a href="https://wa.me/5584994621056" target="_blank" rel="noopener">WhatsApp (84) 99462-1056</a>
+        <!-- <a href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener">Instagram</a> -->
+      </nav>
+      <p style="margin:0">&copy; 2026 Mugteca. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Filtros por categoria
+    const chips = document.querySelectorAll('.chip');
+    const produtos = document.querySelectorAll('.produto');
+    const contagem = document.querySelector('.contagem');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const filtro = chip.dataset.filtro;
+      chips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+      let visiveis = 0;
+      produtos.forEach(p => {
+        const mostra = filtro === 'todas' || p.dataset.cat === filtro;
+        p.hidden = !mostra;
+        if (mostra) visiveis++;
+      });
+      contagem.textContent = visiveis + (visiveis === 1 ? ' caneca' : ' canecas');
+    }));
+
+    // Foto ampliada
+    const dialogo = document.querySelector('dialog.zoom');
+    const zoomImg = dialogo.querySelector('img');
+    const zoomNome = dialogo.querySelector('.zoom-nome');
+    document.querySelectorAll('.foto').forEach(botao => botao.addEventListener('click', () => {
+      zoomImg.src = botao.dataset.zoom;
+      zoomImg.alt = botao.querySelector('img').alt;
+      zoomNome.textContent = botao.dataset.nome;
+      if (typeof dialogo.showModal === 'function') dialogo.showModal();
+      else window.open(botao.dataset.zoom, '_blank');
+    }));
+    dialogo.querySelector('.fechar').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); });
+  </script>
+</body>
 </html>
