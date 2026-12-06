@@ -235,6 +235,18 @@
     .caneca:hover img { transform: scale(1.04); }
     .caneca h3 { font-size: 1.05rem; margin: .75rem 0 0; font-weight: 700; }
     .caneca .preco { color: var(--raposa); font-weight: 700; margin: 0; }
+    /* Esgotadas */
+    .caneca .foto { position: relative; }
+    .caneca.esgotado img { filter: grayscale(100%); opacity: .55; }
+    .caneca.esgotado:hover img { transform: none; }
+    .caneca.esgotado h3, .caneca.esgotado .preco { opacity: .55; }
+    .selo-esgotado {
+      position: absolute; right: .6rem; top: .6rem;
+      background: #c62828; color: #fff;
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: .2rem .65rem; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    }
     /* Linha de "prateleira" de madeira sob as fotos */
     .tabua {
       height: 14px;
@@ -433,8 +445,8 @@
             <h3>Xícara Capivara</h3>
             <p class="preco">R$ 52,00</p>
           </a>
-          <a class="caneca" href="catalogo.html">
-            <div class="foto"><img src="assets/canecas/caneca-raposa.jpg" alt="Caneca em formato de raposa laranja" loading="lazy"></div>
+          <a class="caneca esgotado" href="catalogo.html">
+            <div class="foto"><img src="assets/canecas/caneca-raposa.jpg" alt="Caneca em formato de raposa laranja" loading="lazy"><span class="selo-esgotado">Esgotada</span></div>
             <h3>Xícara Raposa</h3>
             <p class="preco">R$ 45,90</p>
           </a>
@@ -448,8 +460,8 @@
             <h3>Xícara Psicopato</h3>
             <p class="preco">R$ 52,00</p>
           </a>
-          <a class="caneca" href="catalogo.html">
-            <div class="foto"><img src="assets/canecas/caneca-caldeirao.jpg" alt="Caneca em formato de caldeirão" loading="lazy"></div>
+          <a class="caneca esgotado" href="catalogo.html">
+            <div class="foto"><img src="assets/canecas/caneca-caldeirao.jpg" alt="Caneca em formato de caldeirão" loading="lazy"><span class="selo-esgotado">Esgotada</span></div>
             <h3>Xícara Caldeirão</h3>
             <p class="preco">R$ 45,00</p>
           </a>
