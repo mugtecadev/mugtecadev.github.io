@@ -143,6 +143,25 @@
     .material { color: var(--leite); font-size: .9rem; margin: .15rem 0 .9rem; }
     .info .btn { width: 100%; }
 
+    /* ---------- Esgotados ---------- */
+    .produto.esgotado .foto img { filter: grayscale(100%); opacity: .55; }
+    .produto.esgotado .foto:hover img { transform: none; }
+    .produto.esgotado .info h2,
+    .produto.esgotado .preco,
+    .produto.esgotado .material { opacity: .55; }
+    .selo-esgotado {
+      position: absolute; right: .75rem; top: .75rem;
+      background: #c62828; color: #fff;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: .2rem .7rem; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    }
+    .btn-esgotado {
+      background: var(--grao); color: var(--leite);
+      cursor: not-allowed;
+    }
+    .btn-esgotado:active { transform: none; }
+
     /* ---------- Ajuda ---------- */
     .ajuda {
       background: var(--torra); border-radius: 24px;
@@ -196,6 +215,7 @@
       .info .btn svg { width: 18px; height: 18px; }
       .longo { display: none; }
       .selo { font-size: .72rem; left: .5rem; top: .5rem; }
+      .selo-esgotado { font-size: .72rem; right: .5rem; top: .5rem; }
     }
   </style>
 </head>
@@ -259,10 +279,11 @@
         </div>
       </article>
 
-      <article class="produto" data-cat="bichinhos">
+      <article class="produto esgotado" data-cat="bichinhos">
         <button class="foto" type="button" data-zoom="assets/canecas/caneca-raposa.jpg" data-nome="Xícara Raposa" aria-label="Ampliar foto da Xícara Raposa">
           <img src="assets/canecas/caneca-raposa.jpg" alt="Caneca laranja em formato de raposa de olhos fechados" loading="eager">
           <span class="selo">Bichinhos</span>
+          <span class="selo-esgotado">Esgotada</span>
         </button>
         <div class="info">
           <div class="linha">
@@ -270,9 +291,7 @@
             <p class="preco">R$&nbsp;45,90</p>
           </div>
           <p class="material">Cerâmica</p>
-          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Raposa%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
-          </a>
+          <span class="btn btn-esgotado" aria-disabled="true">Esgotada</span>
         </div>
       </article>
 
@@ -327,10 +346,11 @@
         </div>
       </article>
 
-      <article class="produto" data-cat="geek">
+      <article class="produto esgotado" data-cat="geek">
         <button class="foto" type="button" data-zoom="assets/canecas/caneca-caldeirao.jpg" data-nome="Xícara Caldeirão" aria-label="Ampliar foto da Xícara Caldeirão">
           <img src="assets/canecas/caneca-caldeirao.jpg" alt="Caneca preta em formato de caldeirão de bruxa" loading="lazy">
           <span class="selo">Geek</span>
+          <span class="selo-esgotado">Esgotada</span>
         </button>
         <div class="info">
           <div class="linha">
@@ -338,9 +358,7 @@
             <p class="preco">R$&nbsp;45,00</p>
           </div>
           <p class="material">Cerâmica</p>
-          <a class="btn btn-zap" href="https://wa.me/5584994621056?text=Ol%C3%A1%21%20Me%20interessei%20pela%20X%C3%ADcara%20Caldeir%C3%A3o%20e%20gostaria%20de%20fazer%20um%20pedido.%20Poderia%20me%20ajudar%3F" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#icone-zap"/></svg> <span>Pedir<span class="longo">&nbsp;pelo WhatsApp</span></span>
-          </a>
+          <span class="btn btn-esgotado" aria-disabled="true">Esgotada</span>
         </div>
       </article>
 
